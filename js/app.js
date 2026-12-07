@@ -8,8 +8,6 @@ const text= document.getElementById("text");
 const button= document.getElementById("button0");
 const resetButton= document.getElementById("buttonReset");
 
-//Reset button on page
-//Clicking button resets score to 0
 
 // Events
 button.addEventListener("click", () => {
@@ -17,6 +15,7 @@ changeText();
 increaseNumber(increasePerClick);
 updateNumber();
 scoreCheck();
+changeColors();
 });
 
 resetButton.addEventListener("click", () => {
@@ -42,11 +41,31 @@ button.innerText = "Ouch!";
 function scoreCheck(){
   if (count >= winningScore){
     text.innerText="You win!";
+    button.disabled = true;
   }
 }
 
 function resetGame() {
   count = 0;
+  button.disabled = false;
+  button.innerText = "Click Me";
+}
+
+function changeColors () {
+
+if (count >= winningScore){
+    text.style.color = "red";
+    }
+
+  else if (count >= 7500){
+    text.style.color = "orange";
+  }
+  else if (count >= 5000){
+    text.style.color = "yellow";
+  }
+  else if (count >= 2500){
+    text.style.color = "black";
+  }
 }
 
 text.innerText = "Hey!";
