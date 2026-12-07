@@ -12,6 +12,7 @@ button.addEventListener("click", () => {
 changeText();
 increaseNumber(increasePerClick);
 updateNumber();
+scoreCheck();
 });
 
 button.addEventListener("mouseover", () => {
@@ -27,6 +28,12 @@ function updateNumber(){
 }
 function changeText(){
 button.innerText = "Ouch!";
+}
+
+function scoreCheck(){
+  if (count >= winningScore){
+    text.innerText="You win!";
+  }
 }
 
 text.innerText = "Hey!";
