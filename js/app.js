@@ -1,7 +1,7 @@
 // Core variables
 let count=0;
 let increasePerClick= 500;
-
+const winningScore=10000;
 
 // Refrences
 const text= document.getElementById("text");
@@ -14,8 +14,8 @@ increaseNumber(increasePerClick);
 updateNumber();
 });
 
-button.addEventListener("click", () => {
-  
+button.addEventListener("mouseover", () => {
+  console.log("mouseover");
 })
 
 // Functions
